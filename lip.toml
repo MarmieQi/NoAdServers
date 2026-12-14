@@ -1,6 +1,6 @@
 format = 4
 id = "github.com/MarmieQi/NoAdServers"
-version = "26.60.2"
+version = "26.60.3"
 
 [info]
 name = "NoAdServers"
@@ -18,3 +18,14 @@ platform = "win-x64"
 type = "zip"
 urls = ["https://{{id}}/releases/download/v{{version}}/NoAdServers-client-windows-x64.zip"]
 place = [{ src = "NoAdServers/", dest = "mods/NoAdServers/" }]
+
+[[variants.""]]
+side = "client"
+platform = "android-arm64"
+preserve = [
+    "mods/NoAdServers/config/config.json",
+]
+
+[[variants."".assets]]
+type = "mcmod"
+urls = ["https://{{id}}/releases/download/v{{version}}/NoAdServers-client-android-arm64.mcmod"]

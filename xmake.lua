@@ -46,7 +46,7 @@ rule_end()
 
 target("NoAdServers")
     add_rules("@levibuildscript/linkrule")
-    add_rules("@levibuildscript/modpacker", {modVersion = "26.60.2"})
+    add_rules("@levibuildscript/modpacker", {modVersion = "26.60.3"})
     add_rules("noadservers.oreui.embed")
     if is_plat("windows") then
         add_defines("NOMINMAX", "UNICODE", "_HAS_CXX23=1")
