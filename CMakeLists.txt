@@ -148,12 +148,33 @@ if(NOT CMAKE_STRIP)
     message(FATAL_ERROR "CMAKE_STRIP is required to strip the generated library.")
 endif()
 
-add_custom_command(TARGET ${MOD_LIBRARY_NAME} POST_BUILD
-    COMMAND "${CMAKE_COMMAND}" -E copy "$<TARGET_FILE:${MOD_LIBRARY_NAME}>" "${CMAKE_CURRENT_BINARY_DIR}/lib${MOD_LIBRARY_NAME}_sym.so"
-    COMMAND "${CMAKE_STRIP}" --strip-unneeded "$<TARGET_FILE:${MOD_LIBRARY_NAME}>"
-    COMMENT "Stripping symbols from $<TARGET_FILE_NAME:${MOD_LIBRARY_NAME}>"
-    VERBATIM
-)
+set(SSL_BIN_DIR "${CMAKE_CURRENT_SOURCE_DIR}/bin" CACHE PATH "Output directory for staged mod files and .mcmod")
+set(SSL_BIN_MOD_DIR "${SSL_BIN_DIR}/${MOD_ID}")
+
+if(CMAKE_OBJCOPY)
+    add_custom_command(TARGET ${MOD_LIBRARY_NAME} POST_BUILD
+        COMMAND "${CMAKE_OBJCOPY}" --only-keep-debug "$<TARGET_FILE:${MOD_LIBRARY_NAME}>" "$<TARGET_FILE:${MOD_LIBRARY_NAME}>.debug"
+        COMMAND "${CMAKE_STRIP}" --strip-unneeded "$<TARGET_FILE:${MOD_LIBRARY_NAME}>"
+        COMMAND "${CMAKE_COMMAND}" -E make_directory "${SSL_BIN_MOD_DIR}"
+        COMMAND "${CMAKE_COMMAND}" -E copy "$<TARGET_FILE:${MOD_LIBRARY_NAME}>" "${SSL_BIN_MOD_DIR}/lib${MOD_LIBRARY_NAME}.so"
+        COMMAND "${CMAKE_COMMAND}" -E copy "$<TARGET_FILE:${MOD_LIBRARY_NAME}>.debug" "${SSL_BIN_MOD_DIR}/lib${MOD_LIBRARY_NAME}.so.debug"
+        COMMENT "Saving debug symbols (.debug), stripping, and staging $<TARGET_FILE_NAME:${MOD_LIBRARY_NAME}> to bin/${MOD_ID}"
+        VERBATIM
+    )
+else()
+    add_custom_command(TARGET ${MOD_LIBRARY_NAME} POST_BUILD
+        COMMAND "${CMAKE_STRIP}" --strip-unneeded "$<TARGET_FILE:${MOD_LIBRARY_NAME}>"
+        COMMAND "${CMAKE_COMMAND}" -E make_directory "${SSL_BIN_MOD_DIR}"
+        COMMAND "${CMAKE_COMMAND}" -E copy "$<TARGET_FILE:${MOD_LIBRARY_NAME}>" "${SSL_BIN_MOD_DIR}/lib${MOD_LIBRARY_NAME}.so"
+        COMMENT "Stripping symbols and staging $<TARGET_FILE_NAME:${MOD_LIBRARY_NAME}> to bin/${MOD_ID}"
+        VERBATIM
+    )
+endif()
+
+set(MOD_ICON_JSON_LINE "")
+if(NOT MOD_ICON STREQUAL "")
+    set(MOD_ICON_JSON_LINE "  \"icon\": \"${MOD_ICON}\",\n")
+endif()
 
 configure_file(
     "${CMAKE_CURRENT_SOURCE_DIR}/manifest.json.in"
@@ -162,7 +183,13 @@ configure_file(
 )
 
 set(LEVI_PACKAGE_ROOT "${CMAKE_CURRENT_BINARY_DIR}/package")
-set(LEVI_PACKAGE_FILE "${CMAKE_CURRENT_BINARY_DIR}/SimpleServerList-Android-${CMAKE_ANDROID_ARCH_ABI}-v${MOD_VERSION}.mcmod")
+set(LEVI_PACKAGE_FILE "${SSL_BIN_DIR}/SimpleServerList-Android-${CMAKE_ANDROID_ARCH_ABI}-v${MOD_VERSION}.mcmod")
+
+set(LEVI_PACKAGE_DEBUG_COPY_COMMAND)
+if(CMAKE_OBJCOPY)
+    set(LEVI_PACKAGE_DEBUG_COPY_COMMAND
+        COMMAND "${CMAKE_COMMAND}" -E copy "$<TARGET_FILE:${MOD_LIBRARY_NAME}>.debug" "${SSL_BIN_MOD_DIR}/lib${MOD_LIBRARY_NAME}.so.debug")
+endif()
 
 add_custom_target(levi_package
     COMMAND "${CMAKE_COMMAND}" -E rm -rf "${LEVI_PACKAGE_ROOT}"
@@ -170,9 +197,13 @@ add_custom_target(levi_package
     COMMAND "${CMAKE_COMMAND}" -E copy "$<TARGET_FILE:${MOD_LIBRARY_NAME}>" "${LEVI_PACKAGE_ROOT}/lib${MOD_LIBRARY_NAME}.so"
     COMMAND "${CMAKE_COMMAND}" -E copy "${CMAKE_CURRENT_BINARY_DIR}/manifest.json" "${LEVI_PACKAGE_ROOT}/manifest.json"
     COMMAND "${CMAKE_COMMAND}" -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/config" "${LEVI_PACKAGE_ROOT}/config"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${SSL_BIN_DIR}"
     COMMAND "${CMAKE_COMMAND}" -E chdir "${LEVI_PACKAGE_ROOT}" "${CMAKE_COMMAND}" -E tar "cf" "${LEVI_PACKAGE_FILE}" --format=zip "."
+    COMMAND "${CMAKE_COMMAND}" -E rm -rf "${SSL_BIN_MOD_DIR}"
+    COMMAND "${CMAKE_COMMAND}" -E copy_directory "${LEVI_PACKAGE_ROOT}" "${SSL_BIN_MOD_DIR}"
+    ${LEVI_PACKAGE_DEBUG_COPY_COMMAND}
     WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}"
     DEPENDS ${MOD_LIBRARY_NAME}
-    COMMENT "Packaging ${MOD_ID} for LeviLauncher"
+    COMMENT "Packaging ${MOD_ID} to bin/${MOD_ID} and bin/SimpleServerList-Android-${CMAKE_ANDROID_ARCH_ABI}-v${MOD_VERSION}.mcmod"
     VERBATIM
 )
