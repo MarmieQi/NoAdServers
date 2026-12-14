@@ -1,14 +1,14 @@
-var __nasCreateElement=function(){var R=window.__NoAdServersRuntime.React;return R.createElement.apply(R,arguments);};var __nasFragment=window.__NoAdServersRuntime.React.Fragment;
+var __sslCreateElement=function(){var R=window.__SimpleServerListRuntime.React;return R.createElement.apply(R,arguments);};var __sslFragment=window.__SimpleServerListRuntime.React.Fragment;
 (() => {
-  // ../frontend/src/runtime.ts
+  // SimpleServerList/frontend/src/runtime.ts
   function getRuntime() {
-    return window.__NoAdServersRuntime;
+    return window.__SimpleServerListRuntime;
   }
   function getPolicy() {
-    return window.__NAS_POLICY__;
+    return window.__SSL_POLICY__;
   }
 
-  // ../frontend/src/ServerTabPage.tsx
+  // SimpleServerList/frontend/src/ServerTabPage.tsx
   function unwrapOr(rt, facet, fallback) {
     const val = rt.Facet.useFacetUnwrap(facet);
     return val === rt.Facet.NO_VALUE ? fallback : val;
@@ -46,7 +46,7 @@ var __nasCreateElement=function(){var R=window.__NoAdServersRuntime.React;return
       }
     }, [servers, details && details.id]);
     const OriginalServersTab = rt.OriginalServersTab;
-    return /* @__PURE__ */ __nasCreateElement(
+    return /* @__PURE__ */ __sslCreateElement(
       OriginalServersTab,
       {
         routePrefix: props && props.routePrefix,
@@ -56,6 +56,6 @@ var __nasCreateElement=function(){var R=window.__NoAdServersRuntime.React;return
     );
   }
 
-  // ../frontend/src/index.tsx
-  window.__NoAdServersPage = ServerTabPage;
+  // SimpleServerList/frontend/src/index.tsx
+  window.__SimpleServerListPage = ServerTabPage;
 })();

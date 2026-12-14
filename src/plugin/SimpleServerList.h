@@ -9,7 +9,7 @@ namespace pl::mod {
 class NativeMod;
 }
 
-namespace noadservers {
+namespace simpleserverlist {
 
 struct ModConfig {
     int  version{1};
@@ -20,11 +20,11 @@ struct ModConfig {
     bool bypassMobileDataWarning{true};
 };
 
-class NoAdServers {
+class SimpleServerList {
 public:
-    static NoAdServers& getInstance();
+    static SimpleServerList& getInstance();
 
-    NoAdServers();
+    SimpleServerList();
 
     [[nodiscard]] pl::mod::NativeMod& getSelf() const;
 
@@ -38,11 +38,11 @@ private:
     ModConfig           mConfig{};
 };
 
-} // namespace noadservers
+} // namespace simpleserverlist
 
 template <>
-struct pl::config::Schema<noadservers::ModConfig> {
-    static constexpr std::string_view title       = "NoAdServers Android Config";
+struct pl::config::Schema<simpleserverlist::ModConfig> {
+    static constexpr std::string_view title       = "SimpleServerList Android Config";
     static constexpr std::string_view description = "Client-only Android OreUI server tab cleanup mod options.";
 
     static constexpr FieldSchema field(std::string_view name) {
@@ -50,7 +50,7 @@ struct pl::config::Schema<noadservers::ModConfig> {
             return {.title = "Version", .description = {}, .minimum = std::nullopt, .maximum = std::nullopt, .readOnly = true};
         }
         if (name == "enabled") {
-            return {.title = "Enabled", .description = "Turns NoAdServers on or off.", .minimum = std::nullopt, .maximum = std::nullopt, .readOnly = false};
+            return {.title = "Enabled", .description = "Turns SimpleServerList on or off.", .minimum = std::nullopt, .maximum = std::nullopt, .readOnly = false};
         }
         if (name == "hideFeaturedServers") {
             return {.title = "Hide Featured Servers", .description = "Hides featured servers and bypasses the cloud-controlled V2 server tab.", .minimum = std::nullopt, .maximum = std::nullopt, .readOnly = false};

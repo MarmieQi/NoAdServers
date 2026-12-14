@@ -4,7 +4,7 @@
 
 #include <dlfcn.h>
 
-namespace noadservers::resolve {
+namespace simpleserverlist::resolve {
 namespace {
 
 void* resolveAndroidSymbol(char const* name) {
@@ -42,4 +42,4 @@ PreloaderHookApi resolvePreloaderHookApi() {
     return out;
 }
 
-} // namespace noadservers::resolve
+} // namespace simpleserverlist::resolve

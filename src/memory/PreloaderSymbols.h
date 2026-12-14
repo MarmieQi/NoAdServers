@@ -2,7 +2,7 @@
 
 #include <dlfcn.h>
 
-namespace noadservers::memory {
+namespace simpleserverlist::memory {
 
 template <class Fn>
 Fn resolvePreloaderSymbol(char const* name) {
@@ -15,4 +15,4 @@ Fn resolvePreloaderSymbol(char const* name) {
     return reinterpret_cast<Fn>(symbol);
 }
 
-} // namespace noadservers::memory
+} // namespace simpleserverlist::memory

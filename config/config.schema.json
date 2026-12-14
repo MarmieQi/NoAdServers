@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "NoAdServers Android Config",
+  "title": "SimpleServerList Android Config",
   "description": "Client-only Android OreUI server tab cleanup mod options.",
   "type": "object",
   "properties": {
@@ -12,7 +12,7 @@
     },
     "enabled": {
       "title": "Enabled",
-      "description": "Turns NoAdServers on or off.",
+      "description": "Turns SimpleServerList on or off.",
       "type": "boolean",
       "default": true
     },

@@ -2,7 +2,7 @@
 
 #include <cstddef>
 
-namespace noadservers::resolve {
+namespace simpleserverlist::resolve {
 
 struct NetworkMonitorTarget {
     void*       facetCtor{nullptr};
@@ -16,4 +16,4 @@ struct NetworkMonitorTarget {
 
 NetworkMonitorTarget resolveNetworkMonitorTarget();
 
-} // namespace noadservers::resolve
+} // namespace simpleserverlist::resolve

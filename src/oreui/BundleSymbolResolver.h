@@ -5,7 +5,7 @@
 #include <string>
 #include <string_view>
 
-namespace noadservers::oreui {
+namespace simpleserverlist::oreui {
 
 struct TextRange {
     std::size_t start{0};
@@ -62,4 +62,4 @@ struct ResolvedBundleSymbols {
 
 ResolvedBundleSymbols resolveBundleSymbols(std::string_view bundleJs);
 
-} // namespace noadservers::oreui
+} // namespace simpleserverlist::oreui

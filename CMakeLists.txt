@@ -1,35 +1,35 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(noadservers_android LANGUAGES CXX C)
+project(simpleserverlist_android LANGUAGES CXX C)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
-set(MOD_ID "NoAdServers" CACHE STRING "LeviLauncher mod package directory name")
-set(MOD_NAME "NoAdServers" CACHE STRING "LeviLauncher mod display name")
+set(MOD_ID "SimpleServerList" CACHE STRING "LeviLauncher mod package directory name")
+set(MOD_NAME "SimpleServerList" CACHE STRING "LeviLauncher mod display name")
 set(MOD_AUTHOR "Cat66" CACHE STRING "LeviLauncher mod author")
 set(MOD_VERSION "26.70.0")
-set(MOD_LIBRARY_NAME "noadservers" CACHE STRING "Native library name without lib prefix or .so suffix")
+set(MOD_LIBRARY_NAME "simpleserverlist" CACHE STRING "Native library name without lib prefix or .so suffix")
 set(MOD_MINECRAFT_VERSIONS "[\"1.26.7*\", \"26.7*\"]")
 set(MOD_ICON "" CACHE STRING "Optional package-relative icon path")
 
 if(NOT ANDROID)
     enable_testing()
-    add_executable(noadservers_logic_tests
+    add_executable(simpleserverlist_logic_tests
         tests/bundle_patcher_tests.cpp
         src/oreui/BundleSymbolResolver.cpp
         src/oreui/BundlePatcher.cpp
     )
-    target_include_directories(noadservers_logic_tests PRIVATE src)
-    target_compile_features(noadservers_logic_tests PRIVATE cxx_std_20)
+    target_include_directories(simpleserverlist_logic_tests PRIVATE src)
+    target_compile_features(simpleserverlist_logic_tests PRIVATE cxx_std_20)
     if(EXISTS "D:/games/LeviLauncher/MC/Instances/1.26.60.05/data/gui/dist/hbui/index-018f0e6740b840233f22.js")
-        target_compile_definitions(noadservers_logic_tests PRIVATE
+        target_compile_definitions(simpleserverlist_logic_tests PRIVATE
             CSUI_REAL_BUNDLE_PATH="D:/games/LeviLauncher/MC/Instances/1.26.60.05/data/gui/dist/hbui/index-018f0e6740b840233f22.js"
         )
     endif()
-    add_test(NAME bundle_patcher_tests COMMAND noadservers_logic_tests)
+    add_test(NAME bundle_patcher_tests COMMAND simpleserverlist_logic_tests)
     return()
 endif()
 
@@ -81,8 +81,8 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(nlohmann_json boost_pfr magic_enum)
 
 find_program(NODE_EXECUTABLE NAMES node REQUIRED)
-set(CSUI_FRONTEND_BUNDLE "${CMAKE_CURRENT_SOURCE_DIR}/frontend/dist/no-ad-servers.js")
-set(CSUI_EMBEDDED_JS "${CMAKE_CURRENT_BINARY_DIR}/generated/noadservers_js.c")
+set(CSUI_FRONTEND_BUNDLE "${CMAKE_CURRENT_SOURCE_DIR}/frontend/dist/simple-server-list.js")
+set(CSUI_EMBEDDED_JS "${CMAKE_CURRENT_BINARY_DIR}/generated/simpleserverlist_js.c")
 
 add_custom_command(
     OUTPUT "${CSUI_EMBEDDED_JS}"
@@ -98,13 +98,13 @@ add_custom_command(
         frontend/src/runtime.ts
         frontend/src/ServerTabPage.tsx
         cmake/embed_js.cmake
-    COMMENT "Building and embedding NoAdServers frontend JS"
+    COMMENT "Building and embedding SimpleServerList frontend JS"
     VERBATIM
 )
-add_custom_target(noadservers_frontend_embed DEPENDS "${CSUI_EMBEDDED_JS}")
+add_custom_target(simpleserverlist_frontend_embed DEPENDS "${CSUI_EMBEDDED_JS}")
 
 add_library(${MOD_LIBRARY_NAME} SHARED
-    src/plugin/NoAdServers.cpp
+    src/plugin/SimpleServerList.cpp
     src/app/AppController.cpp
     src/oreui/BundleSymbolResolver.cpp
     src/oreui/BundlePatcher.cpp
@@ -114,7 +114,7 @@ add_library(${MOD_LIBRARY_NAME} SHARED
     src/platform/android/NetworkHook.cpp
     "${CSUI_EMBEDDED_JS}"
 )
-add_dependencies(${MOD_LIBRARY_NAME} noadservers_frontend_embed)
+add_dependencies(${MOD_LIBRARY_NAME} simpleserverlist_frontend_embed)
 
 set_target_properties(${MOD_LIBRARY_NAME} PROPERTIES
     OUTPUT_NAME "${MOD_LIBRARY_NAME}"
@@ -162,7 +162,7 @@ configure_file(
 )
 
 set(LEVI_PACKAGE_ROOT "${CMAKE_CURRENT_BINARY_DIR}/package")
-set(LEVI_PACKAGE_FILE "${CMAKE_CURRENT_BINARY_DIR}/NoAdServers-Android-${CMAKE_ANDROID_ARCH_ABI}-v${MOD_VERSION}.levipack")
+set(LEVI_PACKAGE_FILE "${CMAKE_CURRENT_BINARY_DIR}/SimpleServerList-Android-${CMAKE_ANDROID_ARCH_ABI}-v${MOD_VERSION}.mcmod")
 
 add_custom_target(levi_package
     COMMAND "${CMAKE_COMMAND}" -E rm -rf "${LEVI_PACKAGE_ROOT}"

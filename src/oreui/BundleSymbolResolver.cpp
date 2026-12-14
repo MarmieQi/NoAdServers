@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <cctype>
 
-namespace noadservers::oreui {
+namespace simpleserverlist::oreui {
 namespace {
 
 bool isIdentChar(char ch) {
@@ -409,4 +409,4 @@ ResolvedBundleSymbols resolveBundleSymbols(std::string_view s) {
     return out;
 }
 
-} // namespace noadservers::oreui
+} // namespace simpleserverlist::oreui

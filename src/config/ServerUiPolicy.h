@@ -1,6 +1,6 @@
 #pragma once
 
-namespace noadservers::config {
+namespace simpleserverlist::config {
 
 struct ServerUiPolicy {
     bool hideFeaturedServers{true};
@@ -9,4 +9,4 @@ struct ServerUiPolicy {
     bool bypassMobileDataWarning{true};
 };
 
-} // namespace noadservers::config
+} // namespace simpleserverlist::config

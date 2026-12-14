@@ -1,4 +1,4 @@
-#include "plugin/NoAdServers.h"
+#include "plugin/SimpleServerList.h"
 
 #include "app/AppController.h"
 #include "config/ServerUiPolicy.h"
@@ -6,18 +6,18 @@
 #include "pl/cpp/Mod.hpp"
 #include "pl/cpp/mod/RegisterHelper.hpp"
 
-namespace noadservers {
+namespace simpleserverlist {
 
-NoAdServers& NoAdServers::getInstance() {
-    static NoAdServers instance;
+SimpleServerList& SimpleServerList::getInstance() {
+    static SimpleServerList instance;
     return instance;
 }
 
-NoAdServers::NoAdServers() : mSelf(*pl::mod::NativeMod::current()) {}
+SimpleServerList::SimpleServerList() : mSelf(*pl::mod::NativeMod::current()) {}
 
-pl::mod::NativeMod& NoAdServers::getSelf() const { return mSelf; }
+pl::mod::NativeMod& SimpleServerList::getSelf() const { return mSelf; }
 
-bool NoAdServers::load() {
+bool SimpleServerList::load() {
     pl::config::ConfigFile<ModConfig> configFile;
     if (!configFile.load()) {
         return false;
@@ -26,9 +26,9 @@ bool NoAdServers::load() {
     return app::AppController::getInstance().load();
 }
 
-bool NoAdServers::enable() {
+bool SimpleServerList::enable() {
     if (!mConfig.enabled) {
-        getSelf().getLogger().info("NoAdServers is disabled by config");
+        getSelf().getLogger().info("SimpleServerList is disabled by config");
         return true;
     }
     config::ServerUiPolicy const policy{
@@ -40,10 +40,10 @@ bool NoAdServers::enable() {
     return app::AppController::getInstance().enable(policy);
 }
 
-bool NoAdServers::disable() { return app::AppController::getInstance().disable(); }
+bool SimpleServerList::disable() { return app::AppController::getInstance().disable(); }
 
-bool NoAdServers::unload() { return true; }
+bool SimpleServerList::unload() { return true; }
 
-} // namespace noadservers
+} // namespace simpleserverlist
 
-PL_REGISTER_MOD(noadservers::NoAdServers, noadservers::NoAdServers::getInstance());
+PL_REGISTER_MOD(simpleserverlist::SimpleServerList, simpleserverlist::SimpleServerList::getInstance());

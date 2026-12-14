@@ -8,12 +8,12 @@ export interface NetworkWorldDetails {
   type: number;
 }
 
-export interface NoAdServersPolicy {
+export interface SimpleServerListPolicy {
   hideFeaturedServers: boolean;
   hideCreatorServers: boolean;
 }
 
-export interface NoAdServersRuntime {
+export interface SimpleServerListRuntime {
   React: {
     createElement: (...args: any[]) => any;
     Fragment: any;
@@ -41,10 +41,10 @@ export interface NoAdServersRuntime {
   }) => any;
 }
 
-export function getRuntime(): NoAdServersRuntime {
-  return (window as any).__NoAdServersRuntime as NoAdServersRuntime;
+export function getRuntime(): SimpleServerListRuntime {
+  return (window as any).__SimpleServerListRuntime as SimpleServerListRuntime;
 }
 
-export function getPolicy(): NoAdServersPolicy {
-  return (window as any).__NAS_POLICY__ as NoAdServersPolicy;
+export function getPolicy(): SimpleServerListPolicy {
+  return (window as any).__SSL_POLICY__ as SimpleServerListPolicy;
 }

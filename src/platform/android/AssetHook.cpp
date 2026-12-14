@@ -17,11 +17,11 @@
 #include <unordered_map>
 
 extern "C" {
-extern unsigned char const noadservers_frontend_js[];
-extern unsigned int const  noadservers_frontend_js_len;
+extern unsigned char const simpleserverlist_frontend_js[];
+extern unsigned int const  simpleserverlist_frontend_js_len;
 }
 
-namespace noadservers::platform {
+namespace simpleserverlist::platform {
 namespace {
 
 constexpr int kPlHookPriorityNormal = 200;
@@ -100,8 +100,8 @@ AAsset* detourAssetManagerOpen(AAssetManager* mgr, char const* filename, int mod
     gOriginClose(realAsset);
 
     std::string_view const frontendJs{
-        reinterpret_cast<char const*>(noadservers_frontend_js),
-        static_cast<std::size_t>(noadservers_frontend_js_len),
+        reinterpret_cast<char const*>(simpleserverlist_frontend_js),
+        static_cast<std::size_t>(simpleserverlist_frontend_js_len),
     };
     auto const report = oreui::patchBundleJs(bundle, gPolicy, frontendJs);
     logInfo(
@@ -256,7 +256,7 @@ bool installAssetHook(config::ServerUiPolicy const& policy) {
     }
 
     gInstalled = true;
-    logInfo("NoAdServers Android asset hook installed");
+    logInfo("SimpleServerList Android asset hook installed");
     return true;
 }
 
@@ -273,4 +273,4 @@ void uninstallAssetHook() {
     gInstalled = false;
 }
 
-} // namespace noadservers::platform
+} // namespace simpleserverlist::platform

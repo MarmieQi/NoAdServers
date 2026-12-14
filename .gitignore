@@ -2,6 +2,9 @@ build/
 build-*/
 .vs/
 .vscode/
-*.levipack
+*.mcmod
 *.so
 frontend/node_modules/
+
+.xmake/
+bin/

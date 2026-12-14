@@ -2,9 +2,9 @@
 
 #include "config/ServerUiPolicy.h"
 
-namespace noadservers::platform {
+namespace simpleserverlist::platform {
 
 bool installNetworkHook(config::ServerUiPolicy const& policy);
 void uninstallNetworkHook();
 
-} // namespace noadservers::platform
+} // namespace simpleserverlist::platform

@@ -2,9 +2,9 @@
 
 #include "config/ServerUiPolicy.h"
 
-namespace noadservers::platform {
+namespace simpleserverlist::platform {
 
 bool installAssetHook(config::ServerUiPolicy const& policy);
 void uninstallAssetHook();
 
-} // namespace noadservers::platform
+} // namespace simpleserverlist::platform

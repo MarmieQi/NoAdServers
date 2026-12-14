@@ -28,15 +28,15 @@ await esbuild.build({
   format: "iife",
   platform: "browser",
   target: ["es2019"],
-  outfile: path.join(distDir, "no-ad-servers.js"),
+  outfile: path.join(distDir, "simple-server-list.js"),
   jsx: "transform",
-  jsxFactory: "__nasCreateElement",
-  jsxFragment: "__nasFragment",
+  jsxFactory: "__sslCreateElement",
+  jsxFragment: "__sslFragment",
   banner: {
     js:
-      "var __nasCreateElement=function(){var R=window.__NoAdServersRuntime.React;return R.createElement.apply(R,arguments);};" +
-      "var __nasFragment=window.__NoAdServersRuntime.React.Fragment;"
+      "var __sslCreateElement=function(){var R=window.__SimpleServerListRuntime.React;return R.createElement.apply(R,arguments);};" +
+      "var __sslFragment=window.__SimpleServerListRuntime.React.Fragment;"
   }
 });
 
-console.log("NoAdServers-Android frontend built:", distDir);
+console.log("SimpleServerList-Android frontend built:", distDir);

@@ -8,7 +8,7 @@
 #include <cstdint>
 #include <mutex>
 
-namespace noadservers::platform {
+namespace simpleserverlist::platform {
 namespace {
 
 constexpr int kPlHookPriorityNormal = 200;
@@ -128,4 +128,4 @@ void uninstallNetworkHook() {
     }
 }
 
-} // namespace noadservers::platform
+} // namespace simpleserverlist::platform

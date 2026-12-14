@@ -1,6 +1,6 @@
 #pragma once
 
-namespace noadservers::resolve {
+namespace simpleserverlist::resolve {
 
 struct AssetApiTargets {
     void* assetManagerOpen{nullptr};
@@ -31,4 +31,4 @@ struct PreloaderHookApi {
 AssetApiTargets  resolveAssetApiTargets();
 PreloaderHookApi resolvePreloaderHookApi();
 
-} // namespace noadservers::resolve
+} // namespace simpleserverlist::resolve

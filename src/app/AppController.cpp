@@ -3,7 +3,7 @@
 #include "platform/android/AssetHook.h"
 #include "platform/android/NetworkHook.h"
 
-namespace noadservers::app {
+namespace simpleserverlist::app {
 
 AppController& AppController::getInstance() {
     static AppController instance;
@@ -26,4 +26,4 @@ bool AppController::disable() {
     return true;
 }
 
-} // namespace noadservers::app
+} // namespace simpleserverlist::app

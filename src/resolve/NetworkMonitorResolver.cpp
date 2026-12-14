@@ -6,7 +6,7 @@
 #include <string_view>
 #include <vector>
 
-namespace noadservers::resolve {
+namespace simpleserverlist::resolve {
 namespace {
 
 struct MemRange {
@@ -192,4 +192,4 @@ NetworkMonitorTarget resolveNetworkMonitorTarget() {
     return {};
 }
 
-} // namespace noadservers::resolve
+} // namespace simpleserverlist::resolve

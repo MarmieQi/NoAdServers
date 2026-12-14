@@ -1,0 +1,19 @@
+format = 4
+id = "github.com/MarmieQi/SimpleServerList"
+version = "26.70.0"
+
+[info]
+name = "SimpleServerList"
+description = "精简服务器页面布局，让界面更清爽 / Streamline the server screen layout for a cleaner UI"
+tags = ["utility"]
+
+[[variants.""]]
+side = "client"
+platform = "android-arm64"
+preserve = [
+    "mods/SimpleServerList/config/config.json",
+]
+
+[[variants."".assets]]
+type = "mcmod"
+urls = ["https://{{id}}/releases/download/v{{version}}/SimpleServerList-client-android-arm64.mcmod"]

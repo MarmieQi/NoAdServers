@@ -15,7 +15,7 @@
         }                                                                                                              \
     } while (false)
 
-using namespace noadservers;
+using namespace simpleserverlist;
 
 namespace {
 
@@ -54,16 +54,16 @@ void testSyntheticBundle() {
     CHECK(sym.formatRouteType == "fmt");
 
     config::ServerUiPolicy const policy{};
-    auto const report = oreui::patchBundleJs(bundle, policy, "window.__NoAdServersPage=()=>null");
+    auto const report = oreui::patchBundleJs(bundle, policy, "window.__SimpleServerListPage=()=>null");
     CHECK(report.bypassedServersV2);
     CHECK(report.wrappedServersTab);
     CHECK(report.patchedHighPingWarning);
     CHECK(report.patchedMobileDataWarning);
     CHECK(report.injectedRuntime);
     CHECK(bundle.find("Sw=()=>R.createElement(ClassicTab,null)") != std::string::npos);
-    CHECK(bundle.find("window.__NAS_POLICY__={hideFeaturedServers:true") != std::string::npos);
-    CHECK(bundle.find("window.__NoAdServersRuntime={React:R,Facet:{useSharedFacet:useSF,useFacetMap:useFM,useFacetUnwrap:unwrapFacet,NO_VALUE:nv}") != std::string::npos);
-    CHECK(bundle.find("window.__NAS_POLICY__&&window.__NAS_POLICY__.hideConnectionWarning?null:R.createElement") != std::string::npos);
+    CHECK(bundle.find("window.__SSL_POLICY__={hideFeaturedServers:true") != std::string::npos);
+    CHECK(bundle.find("window.__SimpleServerListRuntime={React:R,Facet:{useSharedFacet:useSF,useFacetMap:useFM,useFacetUnwrap:unwrapFacet,NO_VALUE:nv}") != std::string::npos);
+    CHECK(bundle.find("window.__SSL_POLICY__&&window.__SSL_POLICY__.hideConnectionWarning?null:R.createElement") != std::string::npos);
     std::cout << "[PASS] synthetic bundle dynamic resolution & patch\n";
 }
 
@@ -103,7 +103,7 @@ void testReal12660BundleIfPresent() {
     CHECK(sym.useHistory == "_");
     CHECK(sym.formatRouteType == "jU");
 
-    auto const report = oreui::patchBundleJs(bundle, config::ServerUiPolicy{}, "window.__NoAdServersPage=()=>null");
+    auto const report = oreui::patchBundleJs(bundle, config::ServerUiPolicy{}, "window.__SimpleServerListPage=()=>null");
     CHECK(report.bypassedServersV2);
     CHECK(report.wrappedServersTab);
     CHECK(report.patchedHighPingWarning);
