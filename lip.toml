@@ -4,7 +4,7 @@ version = "26.60.3"
 
 [info]
 name = "NoAdServers"
-description = "去除官方精选服务器 / Remove official featured servers"
+description = "精简服务器页面布局，让界面更清爽 / Streamline the server screen layout for a cleaner UI"
 tags = ["utility"]
 
 [[variants.""]]
