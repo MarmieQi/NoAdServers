@@ -5,7 +5,7 @@
 #include <algorithm>
 #include <vector>
 
-namespace noadservers::oreui {
+namespace simpleserverlist::oreui {
 namespace {
 
 struct TextEdit {
@@ -15,7 +15,7 @@ struct TextEdit {
 };
 
 std::string formatPolicyJs(config::ServerUiPolicy const& policy) {
-    std::string out = "window.__NAS_POLICY__={hideFeaturedServers:";
+    std::string out = "window.__SSL_POLICY__={hideFeaturedServers:";
     out.append(policy.hideFeaturedServers ? "true" : "false");
     out.append(",hideCreatorServers:");
     out.append(policy.hideCreatorServers ? "true" : "false");
@@ -26,7 +26,7 @@ std::string formatPolicyJs(config::ServerUiPolicy const& policy) {
 }
 
 std::string formatRuntimeExport(ResolvedBundleSymbols const& sym, std::string_view origAlias) {
-    std::string out = "window.__NoAdServersRuntime={React:";
+    std::string out = "window.__SimpleServerListRuntime={React:";
     out.append(sym.reactVar);
     out.append(",Facet:{useSharedFacet:");
     out.append(sym.useSharedFacet);
@@ -74,24 +74,24 @@ PatchReport patchBundleJs(
         report.bypassedServersV2 = true;
     }
 
-    std::string const origAlias = "_nasOrigServersTab";
+    std::string const origAlias = "_sslOrigServersTab";
     if (sym.hasCompleteRuntime()) {
         auto const& tab = *sym.serversTab;
         edits.push_back({
             tab.signatureStart,
             tab.bodyStart - tab.signatureStart,
-            "function " + tab.componentName + "(e){if(window.__NoAdServersPage)return " + sym.reactVar +
-                ".createElement(window.__NoAdServersPage,e);return " + origAlias + "(e);}function " + origAlias +
+            "function " + tab.componentName + "(e){if(window.__SimpleServerListPage)return " + sym.reactVar +
+                ".createElement(window.__SimpleServerListPage,e);return " + origAlias + "(e);}function " + origAlias +
                 "(" + tab.paramList + ")",
         });
         report.wrappedServersTab = true;
 
         std::string injection = formatPolicyJs(policy);
         if (!sym.thirdPartyDoneValue.empty()) {
-            injection.append("var _nasEmptyTP={featuredExperiences:[],creatorExperiences:[],fetchThirdPartyWorldsTaskState:");
+            injection.append("var _sslEmptyTP={featuredExperiences:[],creatorExperiences:[],fetchThirdPartyWorldsTaskState:");
             injection.append(sym.thirdPartyDoneValue);
             injection.append(
-                "};var _nasEmptyTPFacet={get:function(){return _nasEmptyTP;},observe:function(e){e(_nasEmptyTP);return function(){};}};"
+                "};var _sslEmptyTPFacet={get:function(){return _sslEmptyTP;},observe:function(e){e(_sslEmptyTP);return function(){};}};"
             );
         }
         injection.append(formatRuntimeExport(sym, origAlias));
@@ -121,7 +121,7 @@ PatchReport patchBundleJs(
     }
 
     constexpr std::string_view kHideBoth =
-        "window.__NAS_POLICY__&&window.__NAS_POLICY__.hideFeaturedServers&&window.__NAS_POLICY__.hideCreatorServers";
+        "window.__SSL_POLICY__&&window.__SSL_POLICY__.hideFeaturedServers&&window.__SSL_POLICY__.hideCreatorServers";
     bool const hideBoth = policy.hideFeaturedServers && policy.hideCreatorServers;
 
     if (sym.thirdPartyDoneExpr.has_value() && hideBoth) {
@@ -143,7 +143,7 @@ PatchReport patchBundleJs(
     if (!sym.useSharedFacet.empty() && !sym.thirdPartyWorldListFacet.empty() && !sym.thirdPartyDoneValue.empty() &&
         sym.hasCompleteRuntime() && hideBoth) {
         std::string const call = sym.useSharedFacet + "(" + sym.thirdPartyWorldListFacet + ")";
-        std::string const repl = "(" + std::string{kHideBoth} + "?_nasEmptyTPFacet:" + call + ")";
+        std::string const repl = "(" + std::string{kHideBoth} + "?_sslEmptyTPFacet:" + call + ")";
         std::size_t       pos  = 0;
         while ((pos = bundleJs.find(call, pos)) != std::string::npos) {
             edits.push_back({pos, call.size(), repl});
@@ -163,7 +163,7 @@ PatchReport patchBundleJs(
         edits.push_back({
             expr.start,
             expr.end - expr.start,
-            "window.__NAS_POLICY__&&window.__NAS_POLICY__.hideConnectionWarning?null:" + orig,
+            "window.__SSL_POLICY__&&window.__SSL_POLICY__.hideConnectionWarning?null:" + orig,
         });
         report.patchedHighPingWarning = true;
     }
@@ -179,4 +179,4 @@ PatchReport patchBundleJs(
     return report;
 }
 
-} // namespace noadservers::oreui
+} // namespace simpleserverlist::oreui

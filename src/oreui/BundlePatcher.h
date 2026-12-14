@@ -5,7 +5,7 @@
 #include <string>
 #include <string_view>
 
-namespace noadservers::oreui {
+namespace simpleserverlist::oreui {
 
 struct PatchReport {
     bool        bypassedServersV2{false};
@@ -21,4 +21,4 @@ PatchReport patchBundleJs(
     std::string_view              frontendScriptJs
 );
 
-} // namespace noadservers::oreui
+} // namespace simpleserverlist::oreui

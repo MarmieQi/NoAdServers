@@ -2,13 +2,13 @@
 
 #include "ll/api/mod/NativeMod.h"
 
-namespace noadservers {
+namespace simpleserverlist {
 
-class NoAdServers {
+class SimpleServerList {
 public:
-    static NoAdServers& getInstance();
+    static SimpleServerList& getInstance();
 
-    NoAdServers();
+    SimpleServerList();
     ll::mod::NativeMod& getSelf() const;
 
     bool load();
@@ -19,4 +19,4 @@ private:
     ll::mod::NativeMod& mSelf;
 };
 
-} // namespace noadservers
+} // namespace simpleserverlist

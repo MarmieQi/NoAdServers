@@ -1,6 +1,6 @@
 #pragma once
 
-namespace noadservers::app {
+namespace simpleserverlist::app {
 
 class AppController {
 public:
@@ -11,4 +11,4 @@ public:
     bool disable();
 };
 
-} // namespace noadservers::app
+} // namespace simpleserverlist::app

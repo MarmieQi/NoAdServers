@@ -1,5 +1,5 @@
 {
-  "name": "no-ad-servers-frontend",
+  "name": "simple-server-list-frontend",
   "private": true,
   "type": "module",
   "devDependencies": {

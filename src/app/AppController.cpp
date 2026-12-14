@@ -3,7 +3,7 @@
 #include "config/ServerUiPolicy.h"
 #include "oreui/OreUiResourceHook.h"
 
-namespace noadservers::app {
+namespace simpleserverlist::app {
 
 AppController& AppController::getInstance() {
     static AppController instance;
@@ -22,4 +22,4 @@ bool AppController::disable() {
     return true;
 }
 
-} // namespace noadservers::app
+} // namespace simpleserverlist::app

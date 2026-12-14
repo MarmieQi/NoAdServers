@@ -21,10 +21,10 @@ if not has_config("vs_runtime") then
     set_runtimes("MD")
 end
 
-rule("noadservers.oreui.embed")
+rule("simpleserverlist.oreui.embed")
     before_build(function (target)
         os.execv("node", {path.join(os.projectdir(), "frontend", "build.mjs")})
-        local js_path = path.join(os.projectdir(), "frontend", "dist", "no-ad-servers.js")
+        local js_path = path.join(os.projectdir(), "frontend", "dist", "simple-server-list.js")
         local gen_dir = path.join(target:autogendir(), "include")
         os.mkdir(gen_dir)
         local data = io.readfile(js_path, {encoding = "binary"})
@@ -33,7 +33,7 @@ rule("noadservers.oreui.embed")
             hex[i] = string.format("0x%02x", string.byte(data, i))
         end
         local header = string.format(
-            "#pragma once\n#include <cstddef>\n#include <string_view>\nnamespace noadservers::oreui {\ninline constexpr unsigned char kEmbeddedFrontendBytes[] = {\n%s\n};\ninline std::string_view const kEmbeddedFrontendJs{\n    reinterpret_cast<char const*>(kEmbeddedFrontendBytes),\n    sizeof(kEmbeddedFrontendBytes)\n};\n}\n",
+            "#pragma once\n#include <cstddef>\n#include <string_view>\nnamespace simpleserverlist::oreui {\ninline constexpr unsigned char kEmbeddedFrontendBytes[] = {\n%s\n};\ninline std::string_view const kEmbeddedFrontendJs{\n    reinterpret_cast<char const*>(kEmbeddedFrontendBytes),\n    sizeof(kEmbeddedFrontendBytes)\n};\n}\n",
             table.concat(hex, ",")
         )
         local out_path = path.join(gen_dir, "EmbeddedFrontendJs.h")
@@ -44,10 +44,10 @@ rule("noadservers.oreui.embed")
     end)
 rule_end()
 
-target("NoAdServers")
+target("SimpleServerList")
     add_rules("@levibuildscript/linkrule")
     add_rules("@levibuildscript/modpacker", {modVersion = "26.60.3"})
-    add_rules("noadservers.oreui.embed")
+    add_rules("simpleserverlist.oreui.embed")
     if is_plat("windows") then
         add_defines("NOMINMAX", "UNICODE", "_HAS_CXX23=1")
         set_exceptions("none") -- To avoid conflicts with /EHa.

@@ -1,6 +1,6 @@
 #pragma once
 
-namespace noadservers::config {
+namespace simpleserverlist::config {
 
 struct ServerUiPolicy {
     bool hideFeaturedServers{true};
@@ -8,4 +8,4 @@ struct ServerUiPolicy {
     bool hideConnectionWarning{true};
 };
 
-} // namespace noadservers::config
+} // namespace simpleserverlist::config

@@ -16,7 +16,7 @@
 #include <string>
 #include <string_view>
 
-namespace noadservers::oreui {
+namespace simpleserverlist::oreui {
 namespace {
 
 constexpr std::string_view kBundleUrlPrefix = "ui://./hbui/index-";
@@ -93,4 +93,4 @@ void uninstallResourceHook() {
     gHookInstalled = false;
 }
 
-} // namespace noadservers::oreui
+} // namespace simpleserverlist::oreui
